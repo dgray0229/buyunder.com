@@ -87,8 +87,206 @@
             color: #16c995
         }
 
-        .header-right i {
-            color: #3d57d5
+    .header-right i {
+        color: #3d57d5
+    }
+
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        display: none;
+    }
+
+    .modal:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1;
+    }
+
+    .modal-container {
+        position: relative;
+        background: #fff;
+        border-radius: 16px;
+        max-width: 900px;
+        width: calc(100% - 2em);
+        max-height: 90vh;
+        overflow-y: auto;
+        z-index: 2;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5em;
+        border-bottom: 1px solid #e0e0e0;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 10;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        color: #19184a;
+        font-size: 1.5em;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 2em;
+        color: #888;
+        cursor: pointer;
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+        background: #f0f0f0;
+        color: #19184a;
+    }
+
+    .modal-content {
+        padding: 2em 1.5em;
+    }
+
+    .modal-intro {
+        font-size: 1.1em;
+        line-height: 1.6;
+        color: #444;
+        margin: 0 0 2em 0;
+    }
+
+    .premium-domains-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1em;
+    }
+
+    .premium-domain-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 1.5em;
+        transition: all 0.3s ease;
+    }
+
+    .premium-domain-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-color: #3d57d5;
+    }
+
+    .premium-domain-card a {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #19184a;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 0.5em;
+    }
+
+    .premium-domain-card a:hover {
+        color: #16c995;
+    }
+
+    .premium-domain-price {
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #3d57d5;
+        margin: 0.5em 0;
+    }
+
+    .premium-domain-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5em;
+        margin-top: 0.5em;
+    }
+
+    .premium-domain-keywords span {
+        background: #DAE4F0;
+        color: #637cf7;
+        padding: 0.25em 0.5em;
+        border-radius: 6px;
+        font-size: 0.85em;
+    }
+
+    .seo-section {
+        margin-bottom: 2em;
+    }
+
+    .seo-section h3 {
+        color: #19184a;
+        font-size: 1.3em;
+        margin: 0 0 0.5em 0;
+    }
+
+    .seo-section p {
+        line-height: 1.6;
+        color: #444;
+        margin: 0 0 1em 0;
+    }
+
+    .seo-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .seo-section li {
+        padding: 0.75em 0;
+        border-bottom: 1px solid #f0f0f0;
+        line-height: 1.5;
+        color: #555;
+    }
+
+    .seo-section li:last-child {
+        border-bottom: none;
+    }
+
+    .seo-section strong {
+        color: #3d57d5;
+    }
+
+    @media (min-width: 750px) {
+        .premium-domains-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .modal-header h2 {
+            font-size: 2em;
+        }
+
+        .modal-content {
+            padding: 2em;
+        }
+    }
+
+    @media (min-width: 1050px) {
+        .premium-domains-grid {
+            grid-template-columns: repeat(3, 1fr);
         }
     }
 </style>
@@ -98,17 +296,78 @@
         </div>
         <span class=burger><i class="fa-solid fa-bars fa-xl"></i></span>
         <div class='header-right flex '>
-            <a href='/'>Premium Domain Names</a>
-            <a href='/'>SEO</a>
+            <a href='javascript:void(0)' onclick='openModal("premiumModal")'>Premium Domain Names</a>
+            <a href='javascript:void(0)' onclick='openModal("seoModal")'>SEO</a>
             <a href='/'><i class="fa-solid fa-magnifying-glass"></i></a>
             <a href=tel:8187314204><i class="fa-solid fa-phone"></i>  (818) 731-4204</a>
             <a href="tel:8187314204"><span class="text-sm">Ask for Preston and mention Buy Under</span></a>
         </div>
     </div>
 </header>
+
+<div id="premiumModal" class="modal" hidden>
+    <div class="modal-overlay" onclick="closeModal('premiumModal')"></div>
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2>Our Premium Domain Collection</h2>
+            <button class="modal-close" onclick="closeModal('premiumModal')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <p class="modal-intro">These carefully curated domains represent the pinnacle of our collection. Each domain has been selected for its brandability, SEO potential, and market value. Premium domains offer instant credibility, higher search rankings, and significant ROI potential.</p>
+            <div class="premium-domains-grid">
+                <?php include 'php/premium-domains.php'; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seoModal" class="modal" hidden>
+    <div class="modal-overlay" onclick="closeModal('seoModal')"></div>
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2>Why Premium Domains Deliver SEO Value</h2>
+            <button class="modal-close" onclick="closeModal('seoModal')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="seo-section">
+                <h3>Organic Search Benefits</h3>
+                <p>Premium domains with relevant keywords provide significant advantages in organic search rankings. Exact-match and partial-match domains signal relevance to search engines, improving your visibility for target keywords. Additionally, memorable premium domains generate higher click-through rates in search results and build instant trust with potential visitors.</p>
+                <ul>
+                    <li><strong>Keyword Relevance:</strong> Domains containing target keywords help search engines understand your site's focus</li>
+                    <li><strong>Trust Signals:</strong> Premium .com domains convey authority and credibility</li>
+                    <li><strong>Click-Through Rate:</strong> Memorable, relevant domains attract more clicks in search results</li>
+                    <li><strong>Backlink Attraction:</strong> Quality domains naturally attract more authoritative backlinks</li>
+                </ul>
+            </div>
+            
+            <div class="seo-section">
+                <h3>PPC Advertising Advantages</h3>
+                <p>When running paid advertising campaigns, premium domains can significantly reduce your costs and improve performance. Google Ads and other platforms reward relevant, trusted domains with higher Quality Scores, which directly translates to lower cost-per-click and better ad positioning.</p>
+                <ul>
+                    <li><strong>Higher Quality Scores:</strong> Relevant domains improve ad relevance scores</li>
+                    <li><strong>Lower CPC:</strong> Better Quality Scores mean you pay less per click</li>
+                    <li><strong>Improved Ad Position:</strong> Higher scores lead to better ad placement at lower costs</li>
+                    <li><strong>Better Conversion Rates:</strong> Trust from premium domains improves landing page performance</li>
+                </ul>
+            </div>
+            
+            <div class="seo-section">
+                <h3>Long-Term Value</h3>
+                <p>Beyond immediate SEO benefits, premium domains are appreciating assets that provide lasting value. They generate type-in traffic from users who directly enter your domain, build brand recognition, and can be resold for significant returns on investment.</p>
+                <ul>
+                    <li><strong>Type-In Traffic:</strong> Users directly entering memorable domains in their browser</li>
+                    <li><strong>Brand Recognition:</strong> Premium domains are easier to remember and share</li>
+                    <li><strong>Asset Appreciation:</strong> Quality domains typically increase in value over time</li>
+                    <li><strong>Competitive Advantage:</strong> Owning the best domain in your niche blocks competitors</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
 <nav hidden>
-    <a href='/'>Premium Domain Names</a>
-    <a href='/'>SEO</a>
+    <a href='javascript:void(0)' onclick='openModal("premiumModal"); document.querySelector("nav").hidden=true;'>Premium Domain Names</a>
+    <a href='javascript:void(0)' onclick='openModal("seoModal"); document.querySelector("nav").hidden=true;'>SEO</a>
     <a href='/'><i class="fa-solid fa-magnifying-glass"></i> Search for domain names</a>
     <a href=tel:8187314204><i class="fa-solid fa-phone"></i> (818) 731-4204   <span class="text-sm">Ask for Preston and mention Buy Under</span></a>
 </nav>
@@ -116,7 +375,27 @@
     "use strict";
     document.querySelector('.burger').addEventListener('click', () => {
         document.querySelector('nav').hidden = !document.querySelector('nav').hidden;
+    });
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
     }
 
-    )
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modals = document.querySelectorAll('.modal:not([hidden])');
+            modals.forEach(modal => {
+                modal.hidden = true;
+                document.body.style.overflow = '';
+            });
+        }
+    });
 </script>
