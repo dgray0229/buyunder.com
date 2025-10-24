@@ -1,0 +1,122 @@
+<!--[hd.htm]-->
+<style>
+    .notify-top {
+        background: #19184a;
+        color: #fff;
+        text-align: center;
+        font-weight: bold
+    }
+
+    header {
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .12);
+        z-index: 999;
+        position: relative;
+    }
+
+    .header-inner {
+        max-width: 1440px;
+        margin: auto;
+        padding: 2em 1em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center
+    }
+
+    .burger i {
+        color: #3d57d5
+    }
+
+    .burger i:hover {
+        color: #16c995
+    }
+
+    .header-right {
+        display: none
+    }
+    .text-sm {
+        font-size: 12px;
+    }
+    nav:not([hidden]) {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        padding: .5em 0;
+        width: calc(100% - 2px);
+        background: #fffffff8;
+        z-index: 888;
+        border-radius: 0 0 2rem 2rem;
+        border: 1px solid #888;
+        border-width: 0 1px 1px 1px;
+    }
+
+    nav a {
+        padding: 1em;
+        text-align: center;
+        font: 600 1em sans-serif;
+        color: #3d57d5 !important;
+        text-decoration: none
+    }
+
+    nav a+a {
+        border-top: 1px solid #aaa
+    }
+
+    @media (min-width: 750px) {
+        .header-inner {
+            max-width: calc(1440px - 6em);
+            padding: 1.5em 3em
+        }
+
+        .burger {
+            display: none
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1.5em;
+            font: 700 1em sans-serif;
+        }
+
+        .header-right a {
+            text-decoration: none;
+            color: #3d57d5;
+        }
+
+        .header-right a:hover,
+        .header-right i:hover {
+            color: #16c995
+        }
+
+        .header-right i {
+            color: #3d57d5
+        }
+    }
+</style>
+<header>
+    <div class='header-inner'>
+        <div class='header-left'><a href='/'><img width=100 src='img/buyund.svg' alt='HVACR Domains' clas='hd-logo'></a>
+        </div>
+        <span class=burger><i class="fa-solid fa-bars fa-xl"></i></span>
+        <div class='header-right flex '>
+            <a href='/'>Premium Domain Names</a>
+            <a href='/'>SEO</a>
+            <a href='/'><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href=tel:8187314204><i class="fa-solid fa-phone"></i>  (818) 731-4204</a>
+            <a href="tel:8187314204"><span class="text-sm">Ask for Preston and mention Buy Under</span></a>
+        </div>
+    </div>
+</header>
+<nav hidden>
+    <a href='/'>Premium Domain Names</a>
+    <a href='/'>SEO</a>
+    <a href='/'><i class="fa-solid fa-magnifying-glass"></i> Search for domain names</a>
+    <a href=tel:8187314204><i class="fa-solid fa-phone"></i> (818) 731-4204   <span class="text-sm">Ask for Preston and mention Buy Under</span></a>
+</nav>
+<script>
+    "use strict";
+    document.querySelector('.burger').addEventListener('click', () => {
+        document.querySelector('nav').hidden = !document.querySelector('nav').hidden;
+    }
+
+    )
+</script>
